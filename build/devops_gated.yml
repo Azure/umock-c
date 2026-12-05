@@ -2,13 +2,17 @@ name: $(BuildID)_$(BuildDefinitionName)_$(SourceBranchName)_$(Date:yyyyMMdd)$(Re
 
 parameters:
   - name: pool_name_windows_x64
-    displayName: 'Windows x64 Pool'
+    displayName: 'Windows x64 build pool'
     type: string
-    default: 'Azure-MessagingStore-Win-x64-xpairs-v96'
+    default: 'Gate-Win-x64-v99-build'
   - name: pool_name_windows_arm64
-    displayName: 'Windows ARM64 Pool'
+    displayName: 'Windows ARM64 build pool'
     type: string
-    default: 'Azure-MessagingStore-Win-ARM64-xpairs-v96'
+    default: 'Gate-Win-ARM64-v99-build'
+  - name: pool_name_windows_x64_test
+    displayName: 'Windows x64 test pool'
+    type: string
+    default: 'Gate-Win-x64-v99-test'
   - name: pool_name_linux
     displayName: 'Linux Pool'
     type: string
@@ -33,7 +37,7 @@ jobs:
 
 - template: /pipeline_templates/run_master_check.yml@c_build_tools
   parameters:
-    pool_name: ${{ parameters.pool_name_windows_x64 }}
+    pool_name: ${{ parameters.pool_name_windows_x64_test }}
 
 - template: /pipeline_templates/codeql3000_default.yml@c_build_tools
   parameters:
