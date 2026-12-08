@@ -22,7 +22,7 @@ permissions:
 jobs:
   review:
     if: ${{ !github.event.pull_request.draft }}
-    uses: Azure/azure-messaging-ai-context/.github/workflows/azure-messaging-review.lock.yml@40c3b44391268847a97fe761b86aa093f67c2121
+    uses: Azure/azure-messaging-ai-context/.github/workflows/azure-messaging-review.lock.yml@e66af6d95360f5e64c8efa2c2053ec38aad98221
   strict-review:
     if: ${{ !github.event.pull_request.draft }}
-    uses: Azure/azure-messaging-ai-context/.github/workflows/azure-messaging-strict-review.lock.yml@40c3b44391268847a97fe761b86aa093f67c2121
+    uses: Azure/azure-messaging-ai-context/.github/workflows/azure-messaging-strict-review.lock.yml@e66af6d95360f5e64c8efa2c2053ec38aad98221
