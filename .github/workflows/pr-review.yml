@@ -1,0 +1,28 @@
+name: PR review
+# Temporary test of the AI reviews (do not merge).
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+
+concurrency:
+  group: pr-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+# What the called reviews need; a called workflow can never hold more permission than its caller.
+permissions:
+  actions: read
+  checks: read
+  contents: read
+  copilot-requests: write
+  id-token: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  review:
+    if: ${{ !github.event.pull_request.draft }}
+    uses: Azure/azure-messaging-ai-context/.github/workflows/azure-messaging-review.lock.yml@40c3b44391268847a97fe761b86aa093f67c2121
+  strict-review:
+    if: ${{ !github.event.pull_request.draft }}
+    uses: Azure/azure-messaging-ai-context/.github/workflows/azure-messaging-strict-review.lock.yml@40c3b44391268847a97fe761b86aa093f67c2121
