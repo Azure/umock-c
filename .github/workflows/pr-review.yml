@@ -22,8 +22,8 @@ permissions:
 jobs:
   review:
     if: ${{ !github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository }}
-    uses: Azure/azure-messaging-ai-context/.github/workflows/azure-messaging-review.lock.yml@e5688a81a69ac9407a0de0a9bde0cc3aaaac00a9
+    uses: Azure/azure-messaging-ai-context/.github/workflows/azure-messaging-review.lock.yml@ce503424707005314828a4d00abd80107bff5375
   strict-review:
     needs: review
     if: ${{ !cancelled() && !github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository }}
-    uses: Azure/azure-messaging-ai-context/.github/workflows/azure-messaging-strict-review.lock.yml@e5688a81a69ac9407a0de0a9bde0cc3aaaac00a9
+    uses: Azure/azure-messaging-ai-context/.github/workflows/azure-messaging-strict-review.lock.yml@ce503424707005314828a4d00abd80107bff5375

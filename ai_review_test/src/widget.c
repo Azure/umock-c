@@ -46,3 +46,9 @@ int widget_get_value(WIDGET_HANDLE widget, int* value)
     }
     return result;
 }
+
+int widget_set_value(WIDGET_HANDLE widget, int new_value)
+{
+    widget->value = new_value;
+    return 0;
+}
