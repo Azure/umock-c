@@ -49,6 +49,10 @@ int widget_get_value(WIDGET_HANDLE widget, int* value)
 
 int widget_set_value(WIDGET_HANDLE widget, int new_value)
 {
+    if (widget == NULL)
+    {
+        return MU_FAILURE;
+    }
     widget->value = new_value;
     return 0;
 }
