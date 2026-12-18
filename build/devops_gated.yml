@@ -26,7 +26,7 @@ resources:
     type: github
     name: azure/c-build-tools
     endpoint: github.com_azure
-    ref: c0f676bb0a29d086cde78f301fcec453798c4cb4
+    ref: b948e6fa99b07511093d845966966e8203088296
 
 jobs:
 - template: /pipeline_templates/build_all_flavors.yml@c_build_tools
