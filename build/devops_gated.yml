@@ -4,7 +4,7 @@ parameters:
   - name: pool_name_windows_x64
     displayName: 'Windows x64 build pool'
     type: string
-    default: 'Gate-Win-x64-v99-build'
+    default: 'Gate-Win-x64-v100-build'
   - name: pool_name_windows_arm64
     displayName: 'Windows ARM64 build pool'
     type: string
@@ -12,7 +12,7 @@ parameters:
   - name: pool_name_windows_x64_test
     displayName: 'Windows x64 test pool'
     type: string
-    default: 'Gate-Win-x64-v99-test'
+    default: 'Gate-Win-x64-v100-test'
   - name: pool_name_linux
     displayName: 'Linux Pool'
     type: string
